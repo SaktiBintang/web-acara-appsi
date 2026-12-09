@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import AdminTabs from "@/components/AdminTabs";
 
 type Peserta = {
   id: number; noRegistrasi: string; email: string; namaLengkap: string; whatsapp: string; jabatan: string;
@@ -77,6 +78,7 @@ export default function AdminPeserta() {
   return (
     <section className="bg-appsi-soft">
       <div className="mx-auto max-w-7xl px-4 py-10">
+        <AdminTabs active="peserta" />
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="text-2xl font-extrabold sm:text-3xl">Data Peserta Sosialisasi APPSI 2026</h1>

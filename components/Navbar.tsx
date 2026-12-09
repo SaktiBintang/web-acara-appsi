@@ -7,6 +7,7 @@ const MENU = [
   { href: "/", label: "Beranda" },
   { href: "/tentang", label: "Tentang APPSI" },
   { href: "/pendaftaran", label: "Pendaftaran Acara" },
+  { href: "/pendaftaran-anggota", label: "Pendaftaran Anggota APPSI" },
 ];
 
 export default function Navbar() {
@@ -26,7 +27,7 @@ export default function Navbar() {
         </Link>
         <nav className="-mx-1 flex gap-1 overflow-x-auto">
           {MENU.map((m) => {
-            const active = m.href === "/" ? path === "/" : path.startsWith(m.href);
+            const active = m.href === "/" ? path === "/" : path === m.href || path.startsWith(m.href + "/");
             return (
               <Link
                 key={m.href}

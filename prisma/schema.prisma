@@ -22,3 +22,22 @@ model Peserta {
   konfirmasiHadir Boolean
   createdAt       DateTime @default(now())
 }
+
+enum StatusAnggota {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Anggota {
+  id              Int           @id @default(autoincrement())
+  noAnggota       String?       @unique
+  email           String        @unique
+  whatsapp        String
+  namaLengkap     String
+  buktiPembayaran String
+  status          StatusAnggota @default(PENDING)
+  catatan         String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
