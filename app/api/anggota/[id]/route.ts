@@ -26,7 +26,7 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
 
   try {
     const noAnggota =
-      b.status === "APPROVED" ? cur.noAnggota ?? `APPSI-M-${String(cur.id).padStart(4, "0")}` : cur.noAnggota;
+      b.status === "APPROVED" ? cur.noAnggota ?? `APPSI-${String(cur.id).padStart(4, "0")}` : cur.noAnggota;
     const anggota = await prisma.anggota.update({
       where: { id },
       data: { status: b.status, catatan, noAnggota },

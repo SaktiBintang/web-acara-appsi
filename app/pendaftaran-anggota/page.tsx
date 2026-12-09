@@ -6,7 +6,7 @@ const INFO = {
   bank: "[Nama Bank APPSI]",
   noRekening: "[Nomor Rekening APPSI]",
   atasNama: "APPSI",
-  nominal: "Rp [Nominal Biaya] / tahun",
+  nominal: "Rp 100.000 / tahun",
   email: "admin@appsinfokom.or.id",
 };
 const MAX_MB = 4;

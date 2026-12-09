@@ -21,7 +21,7 @@ export const JABATAN_STRUKTURAL = [
 export const LAINNYA = "Lainnya";
 
 export const SOSIALISASI = {
-  judul: "Pendaftaran Peserta Sosialisasi Nasional APPSI 2026",
+  judul: "Pendaftaran Peserta Kegiatan Sosialisasi dan Launching APPSI 2026",
   tema: "Sinergi Nasional Pengelola Program Studi Rumpun Infokom untuk Akselerasi Mutu Program Studi INFOKOM",
   hari: "Kamis, 17 Desember 2026",
   waktu: "Pukul 09.00 – 11.00 WIB",

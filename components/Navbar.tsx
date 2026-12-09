@@ -32,7 +32,7 @@ export default function Navbar() {
               <Link
                 key={m.href}
                 href={m.href}
-                className={`whitespace-nowrap border-b-[3px] px-3 py-3 text-sm font-semibold transition md:py-8 ${active ? "border-appsi-red text-appsi-blue" : "border-transparent text-slate-700 hover:text-appsi-blue"
+                className={`whitespace-nowrap border-b-[3px] px-3 py-3 text-sm font-semibold md:px-2.5 md:text-[13px] transition md:py-8 ${active ? "border-appsi-red text-appsi-blue" : "border-transparent text-slate-700 hover:text-appsi-blue"
                   }`}
               >
                 {m.label}
