@@ -41,6 +41,9 @@ export default function Tentang() {
               serta komputasi awan menuntut pengelolaan Pendidikan Tinggi Rumpun Informatika dan Komputer (Infokom) untuk terus melakukan pembaruan dan penjaminan mutu secara berkelanjutan.{" "}
               <b className="text-navy">Asosiasi Pengelola Program Studi Informatika dan Komputer (APPSI)</b> hadir sebagai wadah komunikasi, kolaborasi, dan kemitraan strategis
               antar-Unit Pengelola Program Studi (UPPS) di seluruh Indonesia.
+              <p className="mt-4">
+                APPSI didirikan pada tanggal 23 September 2026, di Sleman, Daerah Istimewa Yogyakarta, dan disahkan dengan Surat Keputusan Menteri Hukum Republik Indonesia, Nomor AHU-0007275.AH.01.07.2026.
+              </p>
             </div>
             <div className="rounded-xl border-l-4 border-appsi-red bg-appsi-soft p-6 text-slate-700 leading-relaxed">
               Dalam rangka menyusun, sosialisasi program kerja dan arah kebijakan serta mendampingi UPPS dalam memenuhi kriteria acuan akreditasi Lembaga Akreditasi Mandiri INFOKOM (LAM INFOKOM),
