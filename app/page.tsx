@@ -5,13 +5,13 @@ export default function Beranda() {
   const layananUtama = [
     {
       judul: "Pendaftaran Kegiatan",
-      deskripsi: "Registrasi daring peserta sosialisasi, lokakarya, dan forum nasional APPSI.",
+      deskripsi: "Registrasi daring peserta sosialisasi, lokakarya, dan forum nasional APPIK.",
       href: "/pendaftaran",
       labelLink: "Daftar Sekarang",
     },
     {
       judul: "Profil & Kepengurusan",
-      deskripsi: "Informasi visi, misi, serta struktur Pengurus Pusat APPSI periode berjalan.",
+      deskripsi: "Informasi visi, misi, serta struktur Pengurus Pusat APPIK periode berjalan.",
       href: "/tentang",
       labelLink: "Lihat Profil",
     },
@@ -70,7 +70,7 @@ export default function Beranda() {
               href="/tentang"
               className="inline-flex items-center justify-center rounded-lg border-2 border-white/30 bg-white/10 px-6 py-3 font-semibold text-white backdrop-blur-sm transition hover:border-white hover:bg-white/20"
             >
-              Tentang APPSI
+              Tentang APPIK
             </Link>
           </div>
         </div>
@@ -103,16 +103,16 @@ export default function Beranda() {
         </div>
       </section>
 
-      {/* Section Kegiatan & Program Utama APPSI */}
+      {/* Section Kegiatan & Program Utama APPIK */}
       <section id="kegiatan" className="bg-appsi-soft py-14">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="text-2xl font-extrabold text-navy sm:text-3xl">Kegiatan &amp; Program APPSI</h2>
+          <h2 className="text-2xl font-extrabold text-navy sm:text-3xl">Kegiatan &amp; Program APPIK</h2>
           <div className="mt-2 flex h-1 w-20">
             <span className="w-2/3 bg-appsi-blue" />
             <span className="w-1/3 bg-appsi-gold" />
           </div>
           <p className="mt-4 max-w-2xl text-sm text-slate-600 sm:text-base">
-            Fokus program kerja dan kegiatan APPSI dalam mendukung peningkatan mutu akademik serta akreditasi program studi rumpun Infokom.
+            Fokus program kerja dan kegiatan APPIK dalam mendukung peningkatan mutu akademik serta akreditasi program studi rumpun Infokom.
           </p>
 
           <div className="mt-8 grid gap-6 md:grid-cols-3">

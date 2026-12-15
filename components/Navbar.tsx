@@ -5,9 +5,9 @@ import { usePathname } from "next/navigation";
 
 const MENU = [
   { href: "/", label: "Beranda" },
-  { href: "/tentang", label: "Tentang APPSI" },
+  { href: "/tentang", label: "Tentang APPIK" },
   { href: "/pendaftaran", label: "Pendaftaran Acara" },
-  { href: "/pendaftaran-anggota", label: "Pendaftaran Anggota APPSI" },
+  { href: "/pendaftaran-anggota", label: "Pendaftaran Anggota APPIK" },
 ];
 
 export default function Navbar() {
@@ -18,7 +18,7 @@ export default function Navbar() {
         <Link href="/" className="flex items-center py-1">
           <Image
             src="/images/logo-appsi.png"
-            alt="Logo APPSI - Asosiasi Pengelola Program Studi Informatika dan Komputer"
+            alt="Logo APPIK - Asosiasi Pengelola Program Studi Informatika dan Komputer"
             width={420}
             height={140}
             className="h-16 w-auto shrink-0 object-contain md:h-[88px]"

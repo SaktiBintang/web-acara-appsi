@@ -9,7 +9,7 @@ export default function Footer() {
           <div className="inline-block rounded-lg bg-white px-4 py-2.5 shadow-sm">
             <Image
               src="/images/logo-appsi.png"
-              alt="Logo APPSI - Asosiasi Pengelola Program Studi Informatika dan Komputer"
+              alt="Logo APPIK - Asosiasi Pengelola Program Studi Informatika dan Komputer"
               width={360}
               height={120}
               className="h-16 w-auto object-contain md:h-20"
@@ -23,10 +23,10 @@ export default function Footer() {
         <div className="flex flex-col gap-2 text-xs text-slate-400 md:items-end">
           <div className="flex gap-4 text-slate-300">
             <Link href="/" className="hover:text-white">Beranda</Link>
-            <Link href="/tentang" className="hover:text-white">Tentang APPSI</Link>
+            <Link href="/tentang" className="hover:text-white">Tentang APPIK</Link>
             <Link href="/pendaftaran" className="hover:text-white">Pendaftaran Acara</Link>
           </div>
-          <p>© 2026 APPSI. Hak cipta dilindungi.</p>
+          <p>© 2026 APPIK. Hak cipta dilindungi.</p>
         </div>
       </div>
     </footer>

@@ -7,8 +7,8 @@ import Footer from "@/components/Footer";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "APPSI – Pendaftaran Acara",
-  description: "Pendaftaran acara Asosiasi Pengelola Program Studi Informatika dan Komputer (APPSI)",
+  title: "APPIK – Pendaftaran Acara",
+  description: "Pendaftaran acara Asosiasi Pengelola Program Studi Informatika dan Komputer (APPIK)",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -60,9 +60,9 @@ export async function POST(req: NextRequest) {
     });
     const anggota = existing
       ? await prisma.anggota.update({
-          where: { id: existing.id },
-          data: { namaLengkap, whatsapp, buktiPembayaran: blob.url, status: "PENDING", catatan: null },
-        })
+        where: { id: existing.id },
+        data: { namaLengkap, whatsapp, buktiPembayaran: blob.url, status: "PENDING", catatan: null },
+      })
       : await prisma.anggota.create({ data: { email, namaLengkap, whatsapp, buktiPembayaran: blob.url } });
     return NextResponse.json({ anggota }, { status: existing ? 200 : 201 });
   } catch {
@@ -72,7 +72,7 @@ export async function POST(req: NextRequest) {
 
 export async function GET(req: NextRequest) {
   const pin = req.headers.get("x-admin-pin");
-  if (pin !== (process.env.ADMIN_PIN || "APPSI2026")) {
+  if (pin !== (process.env.ADMIN_PIN || "APPIK2026")) {
     return NextResponse.json({ error: "PIN salah" }, { status: 401 });
   }
   const anggota = await prisma.anggota.findMany({ orderBy: { createdAt: "desc" } });

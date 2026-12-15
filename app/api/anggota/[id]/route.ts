@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 export const dynamic = "force-dynamic";
 
 export async function PATCH(req: NextRequest, { params }: { params: { id: string } }) {
-  if (req.headers.get("x-admin-pin") !== (process.env.ADMIN_PIN || "APPSI2026")) {
+  if (req.headers.get("x-admin-pin") !== (process.env.ADMIN_PIN || "APPIK2026")) {
     return NextResponse.json({ error: "PIN salah" }, { status: 401 });
   }
   const id = Number(params.id);
@@ -26,7 +26,7 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
 
   try {
     const noAnggota =
-      b.status === "APPROVED" ? cur.noAnggota ?? `APPSI-${String(cur.id).padStart(4, "0")}` : cur.noAnggota;
+      b.status === "APPROVED" ? cur.noAnggota ?? `APPIK-${String(cur.id).padStart(4, "0")}` : cur.noAnggota;
     const anggota = await prisma.anggota.update({
       where: { id },
       data: { status: b.status, catatan, noAnggota },

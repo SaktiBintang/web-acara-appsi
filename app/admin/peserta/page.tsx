@@ -81,7 +81,7 @@ export default function AdminPeserta() {
         <AdminTabs active="peserta" />
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-2xl font-extrabold sm:text-3xl">Data Peserta Sosialisasi APPSI 2026</h1>
+            <h1 className="text-2xl font-extrabold sm:text-3xl">Data Peserta Sosialisasi APPIK 2026</h1>
             <p className="mt-1 text-sm text-slate-600">
               Total pendaftar: <b data-testid="total" className="text-appsi-blue">{data.length}</b>
               {q && <> &bull; Hasil pencarian: <b>{filtered.length}</b></>}

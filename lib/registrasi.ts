@@ -15,21 +15,21 @@ export const JABATAN_STRUKTURAL = [
   "Ketua Program Studi (Kaprodi)",
   "Sekretaris Program Studi (Sekprodi)",
   "Gugus Kendali Mutu / Penjaminan Mutu UPPS",
-  "Pengurus Pusat APPSI",
+  "Pengurus Pusat APPIK",
   "Koordinator Program Studi",
 ];
 export const LAINNYA = "Lainnya";
 
 export const SOSIALISASI = {
-  judul: "Pendaftaran Peserta Kegiatan Sosialisasi dan Launching APPSI 2026",
+  judul: "Pendaftaran Peserta Kegiatan Sosialisasi dan Launching APPIK 2026",
   tema: "Sinergi Nasional Pengelola Program Studi Rumpun Infokom untuk Akselerasi Mutu Program Studi INFOKOM",
   hari: "Kamis, 17 Desember 2026",
   waktu: "Pukul 09.00 – 11.00 WIB",
   media: "Daring melalui Zoom Meeting Conference",
   narasumber: [
     { nama: "Prof. Dra. Sri Hartati, M.Sc., Ph.D.", peran: "Dewan Eksekutif LAM INFOKOM" },
-    { nama: "Prof. Dr. Eng. Chastine Fatichah", peran: "Ketua Umum PP APPSI & Tim Pengurus Pusat APPSI" },
+    { nama: "Prof. Dr. Eng. Chastine Fatichah", peran: "Ketua Umum PP APPIK & Tim Pengurus Pusat APPIK" },
   ],
   catatan: "Tautan Zoom Meeting dan informasi teknis kegiatan akan dikirimkan ke alamat email/WhatsApp yang didaftarkan.",
-  konfirmasi: "Saya bersedia hadir mengikuti Sosialisasi APPSI pada hari Kamis, 17 Desember 2026 pukul 09.00 – 11.00 WIB melalui Zoom Meeting.",
+  konfirmasi: "Saya bersedia hadir mengikuti Sosialisasi APPIK pada hari Kamis, 17 Desember 2026 pukul 09.00 – 11.00 WIB melalui Zoom Meeting.",
 };

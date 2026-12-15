@@ -2,10 +2,10 @@ import Link from "next/link";
 import { EVENT, JABATAN, TOTAL_KUOTA } from "@/lib/event";
 
 const TUJUAN = [
-  "Menyusun, membahas, dan menetapkan Garis Besar Program Kerja Pengurus Pusat APPSI Periode 2026–2030.",
-  "Mengenalkan profil, lambang, visi-misi, AD/ART, tata cara keanggotaan, serta agenda strategis APPSI kepada seluruh pimpinan UPPS Rumpun Infokom di Indonesia.",
+  "Menyusun, membahas, dan menetapkan Garis Besar Program Kerja Pengurus Pusat APPIK Periode 2026–2030.",
+  "Mengenalkan profil, lambang, visi-misi, AD/ART, tata cara keanggotaan, serta agenda strategis APPIK kepada seluruh pimpinan UPPS Rumpun Infokom di Indonesia.",
   "Memberikan pemahaman mendalam mengenai teknik pemenuhan indikator LED dan LKPS berbasis instrumen kriteria akreditasi LAM INFOKOM bagi UPPS.",
-  "Membangun konsorsium jejaring kolaborasi tridharma perguruan tinggi antar UPPS anggota APPSI di seluruh wilayah Indonesia.",
+  "Membangun konsorsium jejaring kolaborasi tridharma perguruan tinggi antar UPPS anggota APPIK di seluruh wilayah Indonesia.",
 ];
 
 const JADWAL = [
@@ -32,23 +32,23 @@ export default function Tentang() {
       <section className="bg-white">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:py-20">
           <h1 className="mb-10 text-3xl font-extrabold sm:text-5xl">
-            Tentang <span className="text-appsi-blue">APPSI</span>
+            Tentang <span className="text-appsi-blue">APPIK</span>
           </h1>
-          <Heading no="01">Latar Belakang & Profil APPSI</Heading>
+          <Heading no="01">Latar Belakang & Profil APPIK</Heading>
           <div className="grid gap-6 lg:grid-cols-2">
             <div className="rounded-xl border-l-4 border-appsi-blue bg-appsi-soft p-6 text-slate-700 leading-relaxed">
               Perkembangan pesat ilmu pengetahuan, teknologi, dan industri digital berbasis kecerdasan buatan (<i>Artificial Intelligence</i>), <i>data science</i>,
               serta komputasi awan menuntut pengelolaan Pendidikan Tinggi Rumpun Informatika dan Komputer (Infokom) untuk terus melakukan pembaruan dan penjaminan mutu secara berkelanjutan.{" "}
-              <b className="text-navy">Asosiasi Pengelola Program Studi Informatika dan Komputer (APPSI)</b> hadir sebagai wadah komunikasi, kolaborasi, dan kemitraan strategis
+              <b className="text-navy">Asosiasi Pengelola Program Studi Informatika dan Komputer (APPIK)</b> hadir sebagai wadah komunikasi, kolaborasi, dan kemitraan strategis
               antar-Unit Pengelola Program Studi (UPPS) di seluruh Indonesia.
               <p className="mt-4">
-                APPSI didirikan pada tanggal 23 September 2026, di Sleman, Daerah Istimewa Yogyakarta, dan disahkan dengan Surat Keputusan Menteri Hukum Republik Indonesia, Nomor AHU-0007275.AH.01.07.2026.
+                APPIK didirikan pada tanggal 23 September 2026, di Sleman, Daerah Istimewa Yogyakarta, dan disahkan dengan Surat Keputusan Menteri Hukum Republik Indonesia, Nomor AHU-0007275.AH.01.07.2026.
               </p>
             </div>
             <div className="rounded-xl border-l-4 border-appsi-red bg-appsi-soft p-6 text-slate-700 leading-relaxed">
               Dalam rangka menyusun, sosialisasi program kerja dan arah kebijakan serta mendampingi UPPS dalam memenuhi kriteria acuan akreditasi Lembaga Akreditasi Mandiri INFOKOM (LAM INFOKOM),
-              APPSI menyelenggarakan <b className="text-navy">Rangkaian Kegiatan Perdana Nasional</b> yang terdiri dari Rapat Kerja Pengurus Pusat, Sosialisasi APPSI, serta Workshop Bedah Instrumen Akreditasi LAM INFOKOM.
-              Kegiatan ini dirancang secara hybrid dengan memusatkan venue utama di <b className="text-navy">Yogyakarta</b> sebagai tempat kelahiran APPSI, berlokasi di{" "}
+              APPIK menyelenggarakan <b className="text-navy">Rangkaian Kegiatan Perdana Nasional</b> yang terdiri dari Rapat Kerja Pengurus Pusat, Sosialisasi APPIK, serta Workshop Bedah Instrumen Akreditasi LAM INFOKOM.
+              Kegiatan ini dirancang secara hybrid dengan memusatkan venue utama di <b className="text-navy">Yogyakarta</b> sebagai tempat kelahiran APPIK, berlokasi di{" "}
               <b className="text-navy">FMIPA Universitas Gadjah Mada (UGM) Yogyakarta</b>.
             </div>
           </div>

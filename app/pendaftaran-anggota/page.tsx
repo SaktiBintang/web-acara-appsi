@@ -3,9 +3,9 @@ import { useState } from "react";
 
 // ====== Mudah diedit: informasi rekening & kontak ======
 const INFO = {
-  bank: "[Nama Bank APPSI]",
-  noRekening: "[Nomor Rekening APPSI]",
-  atasNama: "APPSI",
+  bank: "[Nama Bank APPIK]",
+  noRekening: "[Nomor Rekening APPIK]",
+  atasNama: "APPIK",
   nominal: "Rp 100.000 / tahun",
   email: "admin@appsinfokom.or.id",
 };
@@ -96,7 +96,7 @@ export default function PendaftaranAnggota() {
     <section className="bg-appsi-soft">
       <div className="mx-auto max-w-3xl px-4 py-12 sm:py-16">
         <span className="inline-block rounded-full bg-red-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-appsi-red">Keanggotaan</span>
-        <h1 className="mt-4 break-words text-3xl font-extrabold leading-tight sm:text-4xl">Pendaftaran Anggota APPSI</h1>
+        <h1 className="mt-4 break-words text-3xl font-extrabold leading-tight sm:text-4xl">Pendaftaran Anggota APPIK</h1>
         <div className="mt-3 flex h-1 w-20"><span className="w-1/2 bg-appsi-blue" /><span className="w-1/2 bg-appsi-red" /></div>
 
         {/* Bagian 1: Informasi */}
@@ -106,10 +106,10 @@ export default function PendaftaranAnggota() {
             <h2 className="text-lg font-extrabold">Informasi &amp; Prosedur Pendaftaran</h2>
           </div>
           <ol className="space-y-3 text-sm text-slate-700">
-            <Step n={1}>Lakukan transfer biaya keanggotaan tahunan APPSI ke rekening tujuan di bawah ini.</Step>
+            <Step n={1}>Lakukan transfer biaya keanggotaan tahunan APPIK ke rekening tujuan di bawah ini.</Step>
             <Step n={2}>Simpan bukti transfer (foto/screenshot atau PDF).</Step>
             <Step n={3}>Isi formulir pada bagian 2 di halaman ini dan unggah bukti transfer.</Step>
-            <Step n={4}>Sekretariat APPSI akan memverifikasi pembayaran Anda. Setelah disetujui, Anda akan terdaftar sebagai anggota APPSI.</Step>
+            <Step n={4}>Sekretariat APPIK akan memverifikasi pembayaran Anda. Setelah disetujui, Anda akan terdaftar sebagai anggota APPIK.</Step>
           </ol>
 
           <div className="rounded-lg border-2 border-appsi-blue bg-blue-50 p-4 text-sm">

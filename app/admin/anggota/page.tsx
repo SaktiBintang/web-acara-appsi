@@ -88,7 +88,7 @@ export default function AdminAnggota() {
     <section className="bg-appsi-soft">
       <div className="mx-auto max-w-7xl px-4 py-10">
         <AdminTabs active="anggota" />
-        <h1 className="text-2xl font-extrabold sm:text-3xl">Data Pendaftaran Anggota APPSI</h1>
+        <h1 className="text-2xl font-extrabold sm:text-3xl">Data Pendaftaran Anggota APPIK</h1>
         <p className="mt-1 text-sm text-slate-600">
           Total pendaftar: <b className="text-appsi-blue">{data.length}</b>
           {" "}&bull; Menunggu: <b>{data.filter((d) => d.status === "PENDING").length}</b>

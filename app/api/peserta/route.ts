@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
         pertanyaan: pertanyaan || null, konfirmasiHadir: true,
       },
     });
-    const noRegistrasi = `APPSI-2026-${String(created.id).padStart(4, "0")}`;
+    const noRegistrasi = `APPIK-2026-${String(created.id).padStart(4, "0")}`;
     const peserta = await prisma.peserta.update({ where: { id: created.id }, data: { noRegistrasi } });
     return NextResponse.json({ peserta }, { status: 201 });
   } catch {
@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
 
 export async function GET(req: NextRequest) {
   const pin = req.headers.get("x-admin-pin");
-  if (pin !== (process.env.ADMIN_PIN || "APPSI2026")) {
+  if (pin !== (process.env.ADMIN_PIN || "APPIK2026")) {
     return NextResponse.json({ error: "PIN salah" }, { status: 401 });
   }
   const peserta = await prisma.peserta.findMany({ orderBy: { id: "desc" } });

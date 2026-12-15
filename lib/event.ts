@@ -1,11 +1,11 @@
 // Data resmi acara — mudah diedit di sini.
 export const EVENT = {
-  badge: "Rangkaian Kegiatan Perdana Nasional APPSI",
+  badge: "Rangkaian Kegiatan Perdana Nasional APPIK",
   headlineA: "Sinergi Nasional Pengelola Program Studi Rumpun Infokom untuk ",
   headlineB: "Akselerasi Mutu Program Studi INFOKOM",
   subheadline:
-    "Rapat Kerja Pengurus Pusat, Sosialisasi APPSI, serta Workshop Bedah Instrumen Akreditasi LAM INFOKOM (LED & LKPS).",
-  nama: "Rangkaian Kegiatan Perdana Nasional APPSI",
+    "Rapat Kerja Pengurus Pusat, Sosialisasi APPIK, serta Workshop Bedah Instrumen Akreditasi LAM INFOKOM (LED & LKPS).",
+  nama: "Rangkaian Kegiatan Perdana Nasional APPIK",
   hari: "Kamis, 17 Desember 2026",
   waktu: "Pukul 09.00 – 12.00 WIB",
   kuotaLuring: 100,
@@ -13,8 +13,8 @@ export const EVENT = {
   venueLuring: "FMIPA Universitas Gadjah Mada (UGM), Yogyakarta",
   platformDaring: "Zoom Meeting Conference",
   agenda: [
-    "Rapat Kerja Pengurus Pusat APPSI (Periode 2026–2030)",
-    "Sosialisasi APPSI",
+    "Rapat Kerja Pengurus Pusat APPIK (Periode 2026–2030)",
+    "Sosialisasi APPIK",
     "Workshop Bedah Instrumen Akreditasi LAM INFOKOM (LED & LKPS)",
   ],
 };
@@ -27,7 +27,7 @@ export const JABATAN = [
   "Dekan / Wakil Dekan Fakultas Teknik / Fakultas Teknik & Komputer (FTEK / FTIK)",
   "Dekan / Wakil Dekan Fakultas Matematika dan Ilmu Pengetahuan Alam (FMIPA)",
   "Ketua Jurusan / Ketua Departemen / Ketua Program Studi Rumpun Infokom",
-  "Pengurus Pusat APPSI",
+  "Pengurus Pusat APPIK",
 ];
 
 export const KEHADIRAN = [
