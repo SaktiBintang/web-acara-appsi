@@ -5,7 +5,7 @@ import AdminTabs from "@/components/AdminTabs";
 type Status = "PENDING" | "APPROVED" | "REJECTED";
 type Anggota = {
   id: number; noAnggota: string | null; email: string; whatsapp: string; namaLengkap: string;
-  buktiPembayaran: string; status: Status; catatan: string | null; createdAt: string;
+  buktiPembayaran: string; formJumlahProdi: string | null; status: Status; catatan: string | null; createdAt: string;
 };
 
 const BADGE: Record<Status, string> = {
@@ -21,7 +21,7 @@ export default function AdminAnggota() {
   const [err, setErr] = useState("");
   const [data, setData] = useState<Anggota[]>([]);
   const [q, setQ] = useState("");
-  const [bukti, setBukti] = useState<Anggota | null>(null);
+  const [bukti, setBukti] = useState<{ judul: string; nama: string; url: string } | null>(null);
   const [tolak, setTolak] = useState<Anggota | null>(null);
   const [catatan, setCatatan] = useState("");
   const [busy, setBusy] = useState(false);
@@ -82,7 +82,7 @@ export default function AdminAnggota() {
     );
   }
 
-  const cols = ["No Anggota", "Nama Lengkap", "Email", "WhatsApp", "Waktu Daftar", "Status", "Bukti", "Aksi"];
+  const cols = ["No Anggota", "Nama Lengkap", "Email", "WhatsApp", "Waktu Daftar", "Status", "Dokumen", "Aksi"];
 
   return (
     <section className="bg-appsi-soft">
@@ -115,7 +115,12 @@ export default function AdminAnggota() {
                     {d.catatan && <p className="mt-1 max-w-[180px] text-xs text-slate-500">{d.catatan}</p>}
                   </td>
                   <td className="px-4 py-3">
-                    <button onClick={() => setBukti(d)} className="whitespace-nowrap text-appsi-blue underline">Lihat Bukti</button>
+                    <div className="flex flex-col items-start gap-1">
+                      <button onClick={() => setBukti({ judul: "Bukti Transfer", nama: d.namaLengkap, url: d.buktiPembayaran })} className="whitespace-nowrap text-appsi-blue underline">Lihat Bukti</button>
+                      {d.formJumlahProdi
+                        ? <button onClick={() => setBukti({ judul: "Form Jumlah Prodi", nama: d.namaLengkap, url: d.formJumlahProdi as string })} className="whitespace-nowrap text-appsi-blue underline">Lihat Form Prodi</button>
+                        : <span className="whitespace-nowrap text-xs text-slate-400">Form Prodi: -</span>}
+                    </div>
                   </td>
                   <td className="whitespace-nowrap px-4 py-3">
                     <div className="flex gap-2">
@@ -137,16 +142,16 @@ export default function AdminAnggota() {
       {bukti && (
         <div role="dialog" aria-modal="true" onClick={() => setBukti(null)} className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4">
           <div onClick={(e) => e.stopPropagation()} className="flex max-h-[92vh] w-full max-w-2xl flex-col rounded-2xl bg-white p-6 shadow-xl">
-            <p className="text-xs font-bold text-appsi-red">Bukti Transfer</p>
-            <h2 className="mt-1 text-lg font-extrabold">{bukti.namaLengkap}</h2>
+            <p className="text-xs font-bold text-appsi-red">{bukti.judul}</p>
+            <h2 className="mt-1 text-lg font-extrabold">{bukti.nama}</h2>
             <div className="mt-3 min-h-0 flex-1 overflow-auto rounded-lg border border-slate-200">
-              {isPdf(bukti.buktiPembayaran)
-                ? <iframe src={bukti.buktiPembayaran} title="Bukti transfer" className="h-[60vh] w-full" />
+              {isPdf(bukti.url)
+                ? <iframe src={bukti.url} title={bukti.judul} className="h-[60vh] w-full" />
                 // eslint-disable-next-line @next/next/no-img-element
-                : <img src={bukti.buktiPembayaran} alt="Bukti transfer" className="mx-auto max-h-[60vh] w-auto" />}
+                : <img src={bukti.url} alt={bukti.judul} className="mx-auto max-h-[60vh] w-auto" />}
             </div>
             <div className="mt-4 flex gap-3">
-              <a href={bukti.buktiPembayaran} target="_blank" rel="noopener noreferrer" className="btn-primary flex-1 text-center">Buka di Tab Baru</a>
+              <a href={bukti.url} target="_blank" rel="noopener noreferrer" className="btn-primary flex-1 text-center">Buka di Tab Baru</a>
               <button onClick={() => setBukti(null)} className="flex-1 rounded-lg border border-slate-300 px-4 py-2 font-semibold">Tutup</button>
             </div>
           </div>

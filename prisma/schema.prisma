@@ -36,6 +36,7 @@ model Anggota {
   whatsapp        String
   namaLengkap     String
   buktiPembayaran String
+  formJumlahProdi String?
   status          StatusAnggota @default(PENDING)
   catatan         String?
   createdAt       DateTime      @default(now())

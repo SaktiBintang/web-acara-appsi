@@ -23,6 +23,7 @@ export async function POST(req: NextRequest) {
   const namaLengkap = s("namaLengkap");
   const whatsapp = s("whatsapp").replace(/[\s-]/g, "");
   const file = fd.get("buktiPembayaran");
+  const formFile = fd.get("formJumlahProdi");
 
   const errors: Record<string, string> = {};
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = "Format email tidak valid";
@@ -30,17 +31,21 @@ export async function POST(req: NextRequest) {
   if (!namaLengkap) errors.namaLengkap = "Nama lengkap wajib diisi";
   else if (namaLengkap.length > 150) errors.namaLengkap = "Maksimal 150 karakter";
 
-  let ext = "";
-  if (!(file instanceof File) || file.size === 0) {
-    errors.buktiPembayaran = "Bukti pembayaran wajib diunggah";
-  } else {
-    ext = (file.name.split(".").pop() || "").toLowerCase();
-    if (!ALLOWED_EXT.includes(ext) || (file.type && !ALLOWED_MIME.includes(file.type))) {
-      errors.buktiPembayaran = "Format file harus .jpg, .jpeg, .png, .bmp, atau .pdf";
-    } else if (file.size > MAX_SIZE) {
-      errors.buktiPembayaran = "Ukuran file maksimal 4 MB";
+  const checkFile = (x: FormDataEntryValue | null, key: string, nama: string) => {
+    if (!(x instanceof File) || x.size === 0) {
+      errors[key] = `${nama} wajib diunggah`;
+      return "";
     }
-  }
+    const e = (x.name.split(".").pop() || "").toLowerCase();
+    if (!ALLOWED_EXT.includes(e) || (x.type && !ALLOWED_MIME.includes(x.type))) {
+      errors[key] = "Format file harus .jpg, .jpeg, .png, .bmp, atau .pdf";
+    } else if (x.size > MAX_SIZE) {
+      errors[key] = "Ukuran file maksimal 4 MB";
+    }
+    return e;
+  };
+  const ext = checkFile(file, "buktiPembayaran", "Bukti pembayaran");
+  const extForm = checkFile(formFile, "formJumlahProdi", "Form jumlah prodi");
   if (Object.keys(errors).length) return NextResponse.json({ error: "Validasi gagal", errors }, { status: 400 });
 
   const existing = await prisma.anggota.findUnique({ where: { email } });
@@ -53,17 +58,25 @@ export async function POST(req: NextRequest) {
 
   try {
     const f = file as File;
-    const blob = await put(`bukti-anggota/${Date.now()}.${ext}`, f, {
-      access: "public",
-      addRandomSuffix: true,
-      contentType: f.type || undefined,
-    });
+    const ff = formFile as File;
+    const [blob, blobForm] = await Promise.all([
+      put(`bukti-anggota/${Date.now()}.${ext}`, f, {
+        access: "public",
+        addRandomSuffix: true,
+        contentType: f.type || undefined,
+      }),
+      put(`form-prodi-anggota/${Date.now()}.${extForm}`, ff, {
+        access: "public",
+        addRandomSuffix: true,
+        contentType: ff.type || undefined,
+      }),
+    ]);
     const anggota = existing
       ? await prisma.anggota.update({
         where: { id: existing.id },
-        data: { namaLengkap, whatsapp, buktiPembayaran: blob.url, status: "PENDING", catatan: null },
+        data: { namaLengkap, whatsapp, buktiPembayaran: blob.url, formJumlahProdi: blobForm.url, status: "PENDING", catatan: null },
       })
-      : await prisma.anggota.create({ data: { email, namaLengkap, whatsapp, buktiPembayaran: blob.url } });
+      : await prisma.anggota.create({ data: { email, namaLengkap, whatsapp, buktiPembayaran: blob.url, formJumlahProdi: blobForm.url } });
     return NextResponse.json({ anggota }, { status: existing ? 200 : 201 });
   } catch {
     return NextResponse.json({ error: "Gagal menyimpan data atau mengunggah file" }, { status: 500 });

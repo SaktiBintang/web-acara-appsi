@@ -14,6 +14,7 @@ const BIAYA = [
   { prodi: "> 6 Prodi", biaya: "Rp 500.000,- / tahun" },
 ];
 const MAX_MB = 4;
+const MAX_TOTAL_MB = 4.4; // batas body request serverless (4,5 MB)
 const ACCEPT = ".jpg,.jpeg,.png,.bmp,.pdf";
 const EXT = ["jpg", "jpeg", "png", "bmp", "pdf"];
 
@@ -24,19 +25,20 @@ export default function PendaftaranAnggota() {
   const [f, setF] = useState(INIT);
   const [file, setFile] = useState<File | null>(null);
   const [fileKey, setFileKey] = useState(0);
+  const [formProdi, setFormProdi] = useState<File | null>(null);
   const [errors, setErrors] = useState<Errors>({});
   const [loading, setLoading] = useState(false);
   const [serverErr, setServerErr] = useState("");
   const [copied, setCopied] = useState(false);
-  const [success, setSuccess] = useState<{ nama: string; email: string; whatsapp: string; file: string } | null>(null);
+  const [success, setSuccess] = useState<{ nama: string; email: string; whatsapp: string; file: string; formProdi: string } | null>(null);
 
   const set = (k: keyof typeof INIT, v: string) => {
     setF((p) => ({ ...p, [k]: v }));
     setErrors((p) => ({ ...p, [k]: "" }));
   };
 
-  function fileError(x: File | null): string {
-    if (!x) return "Bukti pembayaran wajib diunggah";
+  function fileError(x: File | null, nama = "Bukti pembayaran"): string {
+    if (!x) return `${nama} wajib diunggah`;
     const ext = (x.name.split(".").pop() || "").toLowerCase();
     if (!EXT.includes(ext)) return "Format file harus .jpg, .jpeg, .png, .bmp, atau .pdf";
     if (x.size > MAX_MB * 1024 * 1024) return `Ukuran file maksimal ${MAX_MB} MB`;
@@ -50,6 +52,11 @@ export default function PendaftaranAnggota() {
     if (!f.namaLengkap.trim()) e.namaLengkap = "Nama lengkap wajib diisi";
     const fe = fileError(file);
     if (fe) e.buktiPembayaran = fe;
+    const fp = fileError(formProdi, "Form jumlah prodi");
+    if (fp) e.formJumlahProdi = fp;
+    if (!fe && !fp && file && formProdi && file.size + formProdi.size > MAX_TOTAL_MB * 1024 * 1024) {
+      e.formJumlahProdi = `Total ukuran kedua file maksimal ${MAX_TOTAL_MB} MB (batas pengiriman server)`;
+    }
     return e;
   }
 
@@ -68,6 +75,7 @@ export default function PendaftaranAnggota() {
       fd.append("email", f.email.trim());
       fd.append("whatsapp", f.whatsapp.trim());
       fd.append("namaLengkap", f.namaLengkap.trim());
+      fd.append("formJumlahProdi", formProdi as File);
       fd.append("buktiPembayaran", file as File);
       const res = await fetch("/api/anggota", { method: "POST", body: fd });
       const data = await res.json().catch(() => ({}));
@@ -75,9 +83,10 @@ export default function PendaftaranAnggota() {
         if (data.errors) setErrors(data.errors);
         else setServerErr(res.status === 413 ? `Ukuran file maksimal ${MAX_MB} MB` : data.error || "Terjadi kesalahan");
       } else {
-        setSuccess({ nama: data.anggota.namaLengkap, email: data.anggota.email, whatsapp: data.anggota.whatsapp, file: (file as File).name });
+        setSuccess({ nama: data.anggota.namaLengkap, email: data.anggota.email, whatsapp: data.anggota.whatsapp, file: (file as File).name, formProdi: (formProdi as File).name });
         setF(INIT);
         setFile(null);
+        setFormProdi(null);
         setFileKey((k) => k + 1);
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
@@ -190,6 +199,24 @@ export default function PendaftaranAnggota() {
             <Err k="namaLengkap" />
           </div>
           <div>
+            <label className="label" htmlFor="formprodi">Upload Form Jumlah Prodi (Tanda Tangan Pimpinan)<Req /></label>
+            <p className="mb-1.5 text-xs text-slate-500">Format: .jpg, .jpeg, .png, .bmp, .pdf. Maksimal {MAX_MB} MB.</p>
+            <input
+              key={`fp-${fileKey}`}
+              id="formprodi"
+              type="file"
+              accept={ACCEPT}
+              className="input file:mr-3 file:rounded-md file:border-0 file:bg-appsi-blue file:px-3 file:py-1 file:text-sm file:font-semibold file:text-white"
+              onChange={(e) => {
+                const x = e.target.files?.[0] ?? null;
+                setFormProdi(x);
+                setErrors((p) => ({ ...p, formJumlahProdi: x ? fileError(x, "Form jumlah prodi") : "" }));
+              }}
+            />
+            {formProdi && <p className="mt-1 break-all text-xs text-slate-600">File dipilih: {formProdi.name} ({(formProdi.size / 1024 / 1024).toFixed(2)} MB)</p>}
+            <Err k="formJumlahProdi" />
+          </div>
+          <div>
             <label className="label" htmlFor="bukti">Upload Bukti Pembayaran<Req /></label>
             <p className="mb-1.5 text-xs text-slate-500">Format: .jpg, .jpeg, .png, .bmp, .pdf. Maksimal {MAX_MB} MB.</p>
             <input
@@ -204,6 +231,7 @@ export default function PendaftaranAnggota() {
                 setErrors((p) => ({ ...p, buktiPembayaran: x ? fileError(x) : "" }));
               }}
             />
+            {file && <p className="mt-1 break-all text-xs text-slate-600">File dipilih: {file.name} ({(file.size / 1024 / 1024).toFixed(2)} MB)</p>}
             <Err k="buktiPembayaran" />
           </div>
 
@@ -222,6 +250,7 @@ export default function PendaftaranAnggota() {
               <dt className="text-slate-600">Nama</dt><dd className="break-words font-semibold">{success.nama}</dd>
               <dt className="text-slate-600">Email</dt><dd className="break-all font-semibold">{success.email}</dd>
               <dt className="text-slate-600">WhatsApp</dt><dd className="font-semibold">{success.whatsapp}</dd>
+              <dt className="text-slate-600">Form Prodi</dt><dd className="break-all font-semibold">{success.formProdi}</dd>
               <dt className="text-slate-600">Bukti</dt><dd className="break-all font-semibold">{success.file}</dd>
               <dt className="text-slate-600">Status</dt><dd className="font-bold text-appsi-red">Menunggu Verifikasi</dd>
             </dl>
