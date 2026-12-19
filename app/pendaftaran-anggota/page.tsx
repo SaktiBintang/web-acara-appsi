@@ -3,12 +3,16 @@ import { useState } from "react";
 
 // ====== Mudah diedit: informasi rekening & kontak ======
 const INFO = {
-  bank: "[Nama Bank APPIK]",
-  noRekening: "[Nomor Rekening APPIK]",
+  bank: "BSI (Bank Syariah Indonesia)",
+  noRekening: "7400208306",
   atasNama: "APPIK",
-  nominal: "Rp 100.000 / tahun",
   email: "admin@appsinfokom.or.id",
 };
+const BIAYA = [
+  { prodi: "1 - 3 Prodi", biaya: "Rp 200.000,- / tahun" },
+  { prodi: "4 - 6 Prodi", biaya: "Rp 350.000,- / tahun" },
+  { prodi: "> 6 Prodi", biaya: "Rp 500.000,- / tahun" },
+];
 const MAX_MB = 4;
 const ACCEPT = ".jpg,.jpeg,.png,.bmp,.pdf";
 const EXT = ["jpg", "jpeg", "png", "bmp", "pdf"];
@@ -23,6 +27,7 @@ export default function PendaftaranAnggota() {
   const [errors, setErrors] = useState<Errors>({});
   const [loading, setLoading] = useState(false);
   const [serverErr, setServerErr] = useState("");
+  const [copied, setCopied] = useState(false);
   const [success, setSuccess] = useState<{ nama: string; email: string; whatsapp: string; file: string } | null>(null);
 
   const set = (k: keyof typeof INIT, v: string) => {
@@ -83,6 +88,21 @@ export default function PendaftaranAnggota() {
     }
   }
 
+  async function copyRek() {
+    try {
+      await navigator.clipboard.writeText(INFO.noRekening);
+    } catch {
+      const t = document.createElement("textarea");
+      t.value = INFO.noRekening;
+      document.body.appendChild(t);
+      t.select();
+      document.execCommand("copy");
+      document.body.removeChild(t);
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }
+
   const Err = ({ k }: { k: string }) => (errors[k] ? <p data-error="1" className="mt-1 text-xs text-appsi-red">{errors[k]}</p> : null);
   const Req = () => <span className="text-appsi-red"> *</span>;
   const Step = ({ n, children }: { n: number; children: React.ReactNode }) => (
@@ -112,14 +132,33 @@ export default function PendaftaranAnggota() {
             <Step n={4}>Sekretariat APPIK akan memverifikasi pembayaran Anda. Setelah disetujui, Anda akan terdaftar sebagai anggota APPIK.</Step>
           </ol>
 
-          <div className="rounded-lg border-2 border-appsi-blue bg-blue-50 p-4 text-sm">
-            <p className="font-bold text-appsi-blue">Rekening Tujuan Transfer</p>
-            <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
-              <dt className="text-slate-600">Bank</dt><dd className="font-semibold">: {INFO.bank}</dd>
-              <dt className="text-slate-600">No. Rekening</dt><dd className="font-semibold">: {INFO.noRekening}</dd>
-              <dt className="text-slate-600">Atas Nama</dt><dd className="font-semibold">: {INFO.atasNama}</dd>
-              <dt className="text-slate-600">Nominal Biaya</dt><dd className="font-semibold text-appsi-red">: {INFO.nominal}</dd>
-            </dl>
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="rounded-lg border-2 border-appsi-blue bg-blue-50 p-4 text-sm">
+              <p className="font-bold text-appsi-blue">Biaya Keanggotaan (per tahun)</p>
+              <p className="mt-1 text-xs text-slate-600">Sesuai jumlah Program Studi bidang Informatika dan Komputer.</p>
+              <ul className="mt-3 divide-y divide-blue-100 overflow-hidden rounded-md bg-white">
+                {BIAYA.map((b) => (
+                  <li key={b.prodi} className="flex items-center justify-between gap-3 px-3 py-2">
+                    <span className="text-slate-600">{b.prodi}</span>
+                    <span className="whitespace-nowrap font-bold text-appsi-red">{b.biaya}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-lg border-2 border-appsi-blue bg-blue-50 p-4 text-sm">
+              <p className="font-bold text-appsi-blue">Rekening Pembayaran</p>
+              <dl className="mt-3 space-y-2">
+                <div><dt className="text-xs text-slate-600">Bank</dt><dd className="font-semibold">{INFO.bank}</dd></div>
+                <div><dt className="text-xs text-slate-600">Atas Nama</dt><dd className="font-semibold">{INFO.atasNama}</dd></div>
+                <div>
+                  <dt className="text-xs text-slate-600">No. Rekening</dt>
+                  <dd className="break-all text-xl font-extrabold tracking-wide text-appsi-blue">{INFO.noRekening}</dd>
+                </div>
+              </dl>
+              <button type="button" onClick={copyRek} aria-live="polite" className={`mt-3 w-full rounded-lg px-4 py-2 text-sm font-bold text-white transition ${copied ? "bg-green-600" : "bg-appsi-blue hover:opacity-90"}`}>
+                {copied ? "Tersalin!" : "Salin No. Rekening"}
+              </button>
+            </div>
           </div>
 
           <p className="rounded-lg bg-red-50 p-3 text-sm text-slate-700">
