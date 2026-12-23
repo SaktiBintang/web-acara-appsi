@@ -6,7 +6,7 @@ const INFO = {
   bank: "BSI (Bank Syariah Indonesia)",
   noRekening: "7400208306",
   atasNama: "APPIK",
-  email: "admin@appsinfokom.or.id",
+  email: "admin@appik-infokom.or.id",
 };
 const BIAYA = [
   { prodi: "1 - 3 Prodi", biaya: "Rp 200.000,- / tahun" },
