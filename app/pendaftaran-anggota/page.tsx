@@ -200,7 +200,24 @@ export default function PendaftaranAnggota() {
           </div>
           <div>
             <label className="label" htmlFor="formprodi">Upload Form Jumlah Prodi (Tanda Tangan Pimpinan)<Req /></label>
-            <p className="mb-1.5 text-xs text-slate-500">Format: .jpg, .jpeg, .png, .bmp, .pdf. Maksimal {MAX_MB} MB.</p>
+            <p className="mb-2 text-xs text-slate-500">Format: .jpg, .jpeg, .png, .bmp, .pdf. Maksimal {MAX_MB} MB.</p>
+            {/* TODO: Setelah file template tersedia di public/templates/ (mis. public/templates/surat-keterangan-jumlah-prodi.docx),
+                ganti tombol disabled di bawah ini menjadi:
+                <a href="/templates/surat-keterangan-jumlah-prodi.docx" download className="inline-flex items-center gap-2 rounded-lg border border-appsi-blue/40 bg-blue-50/60 px-3 py-1.5 text-xs font-semibold text-appsi-blue transition hover:bg-blue-50">...</a> */}
+            <div className="mb-2.5 flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-500 opacity-80"
+              >
+                <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path d="M10 2.5a.75.75 0 0 1 .75.75v7.69l2.22-2.22a.75.75 0 1 1 1.06 1.06l-3.5 3.5a.75.75 0 0 1-1.06 0l-3.5-3.5a.75.75 0 1 1 1.06-1.06l2.22 2.22V3.25A.75.75 0 0 1 10 2.5ZM3.75 14a.75.75 0 0 1 .75.75v1a.75.75 0 0 0 .75.75h9.5a.75.75 0 0 0 .75-.75v-1a.75.75 0 0 1 1.5 0v1A2.25 2.25 0 0 1 14.75 18h-9.5A2.25 2.25 0 0 1 3 15.75v-1a.75.75 0 0 1 .75-.75Z" />
+                </svg>
+                <span>Download Template &ldquo;Surat Keterangan Jumlah Prodi&rdquo;</span>
+              </button>
+              <span className="text-xs italic text-slate-500">Template segera tersedia</span>
+            </div>
             <input
               key={`fp-${fileKey}`}
               id="formprodi"
