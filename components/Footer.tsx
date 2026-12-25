@@ -24,7 +24,7 @@ export default function Footer() {
           <div className="flex gap-4 text-slate-300">
             <Link href="/" className="hover:text-white">Beranda</Link>
             <Link href="/tentang" className="hover:text-white">Tentang APPIK</Link>
-            <Link href="/pendaftaran" className="hover:text-white">Pendaftaran Acara</Link>
+            <Link href="/pendaftaran" className="hover:text-white">Berita &amp; Event</Link>
           </div>
           <p>© 2026 APPIK. Hak cipta dilindungi.</p>
         </div>

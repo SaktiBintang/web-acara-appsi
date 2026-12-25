@@ -64,7 +64,7 @@ export default function Beranda() {
               href="/pendaftaran"
               className="inline-flex items-center justify-center rounded-lg bg-white px-6 py-3 font-bold text-navy shadow-md transition hover:bg-blue-50"
             >
-              Pendaftaran Acara
+              Berita &amp; Event
             </Link>
             <Link
               href="/tentang"

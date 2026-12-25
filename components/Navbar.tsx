@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 const MENU = [
   { href: "/", label: "Beranda" },
   { href: "/tentang", label: "Tentang APPIK" },
-  { href: "/pendaftaran", label: "Pendaftaran Acara" },
+  { href: "/pendaftaran", label: "Berita & Event" },
   { href: "/pendaftaran-anggota", label: "Pendaftaran Anggota APPIK" },
 ];
 
